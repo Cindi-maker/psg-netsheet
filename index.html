@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Net Sheet">
+<meta name="theme-color" content="#0a0a0a">
+<title>The Property Shoppe Group — Seller's Net Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --black2: #151515;
+  --black3: #1e1e1e;
+  --black4: #2a2a2a;
+  --gold: #c9a84c;
+  --gold2: #e2c06e;
+  --gold3: #f5e4b0;
+  --gold-dim: rgba(201,168,76,0.15);
+  --white: #ffffff;
+  --off-white: #f5f3ee;
+  --muted: #888;
+  --muted2: #bbb;
+  --border: rgba(201,168,76,0.2);
+  --border2: rgba(255,255,255,0.08);
+  --red: #c0392b;
+  --green: #2e7d52;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100vh;background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:15px}
+
+/* ── HEADER ── */
+.header{
+  background:var(--black);
+  border-bottom:1px solid var(--border);
+  padding:0;
+  position:sticky;top:0;z-index:100;
+}
+.header-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.85rem 1.1rem 0;
+}
+.logo-block{}
+.logo-name{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-weight:600;
+  color:var(--gold);letter-spacing:0.02em;line-height:1.2;
+}
+.logo-sub{
+  font-size:10px;color:var(--muted);letter-spacing:0.12em;
+  text-transform:uppercase;margin-top:1px;
+}
+.exp-badge{
+  font-size:10px;font-weight:500;
+  color:var(--black);background:var(--gold);
+  padding:3px 10px;border-radius:20px;letter-spacing:0.04em;
+}
+
+.net-banner{
+  background:var(--black2);
+  padding:0.7rem 1.1rem 0.85rem;
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.nb-label{font-size:11px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:3px}
+.nb-amt{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);}
+.nb-right{text-align:right}
+.nb-pct{font-size:13px;color:var(--muted2);}
+.nb-costs{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── CONTENT ── */
+.content{padding:1rem;padding-bottom:7rem;max-width:540px;margin:0 auto}
+
+.section{margin-bottom:0.85rem}
+.sec-title{
+  font-size:10px;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--gold);
+  padding:0 0 0.45rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:0;
+}
+.card{
+  background:var(--black2);
+  border:1px solid var(--border2);
+  border-top:none;
+  border-radius:0 0 10px 10px;
+  overflow:hidden;
+  margin-bottom:0;
+}
+.section .card{border-radius:0 0 10px 10px}
+
+.field{
+  display:flex;align-items:center;
+  padding:0.65rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  gap:8px;
+}
+.field:last-child{border-bottom:none}
+.field label{flex:1;font-size:14px;color:var(--muted2);line-height:1.3}
+.field .sub{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+.sym{font-size:13px;color:var(--muted);flex-shrink:0}
+
+input[type=number],input[type=date],select{
+  background:var(--black3);
+  border:1px solid rgba(201,168,76,0.25);
+  border-radius:7px;
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  padding:7px 10px;
+  width:136px;flex-shrink:0;
+  text-align:right;
+  -moz-appearance:textfield;
+}
+input[type=date]{text-align:left;width:148px}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+select option{background:var(--black3)}
+
+/* toggles */
+.tog-field{
+  display:flex;align-items:center;gap:10px;
+  padding:0.6rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.tog-field:last-child{border-bottom:none}
+.tog-field label{flex:1;font-size:14px;color:var(--muted2);cursor:pointer;line-height:1.3}
+.tog-field .sub{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+.tog-field .tval{font-size:13px;color:var(--muted);min-width:72px;text-align:right;flex-shrink:0}
+
+.switch{position:relative;width:38px;height:22px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#333;border-radius:22px;transition:.2s}
+.slider:before{content:'';position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:#666;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:var(--gold-dim);border:1px solid var(--gold)}
+.switch input:checked+.slider:before{background:var(--gold);transform:translateX(16px)}
+
+/* breakdown */
+.bk-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.5rem 1rem;font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.bk-row:last-child{border-bottom:none}
+.bk-row .bl{color:var(--muted)}
+.bk-pos{color:var(--gold2);font-weight:500}
+.bk-neg{color:var(--muted2)}
+.bk-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.75rem 1rem;
+  background:var(--gold-dim);
+  border-top:1px solid var(--border);
+  font-size:15px;font-weight:500;
+}
+.bk-total .label{color:var(--gold2)}
+.bk-total-pos{color:var(--gold);font-family:'Playfair Display',serif;font-size:17px}
+.bk-total-neg{color:var(--red);font-family:'Playfair Display',serif;font-size:17px}
+
+/* info box */
+.info-box{
+  background:var(--black2);border:1px solid var(--border);
+  border-radius:10px;padding:0.75rem 1rem;margin-bottom:0.85rem;
+  font-size:12px;color:var(--muted2);line-height:1.6;display:flex;gap:8px;
+}
+.info-box .icon{color:var(--gold);flex-shrink:0;margin-top:1px}
+
+/* action bar */
+.action-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--black);border-top:1px solid var(--border);
+  padding:0.75rem 1rem;display:flex;gap:0.6rem;z-index:200;
+}
+.btn-share{
+  flex:1;background:var(--gold);color:var(--black);
+  border:none;border-radius:9px;padding:13px;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:500;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-share:active{opacity:0.85}
+.btn-reset{
+  background:transparent;color:var(--muted2);
+  border:1px solid var(--border2);border-radius:9px;
+  padding:13px 16px;font-family:'Inter',sans-serif;font-size:13px;cursor:pointer;
+}
+.btn-reset:active{opacity:0.7}
+
+.toast{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0.9);
+  background:var(--black2);border:1px solid var(--border);color:var(--gold2);
+  padding:14px 24px;border-radius:12px;font-size:14px;text-align:center;
+  opacity:0;pointer-events:none;transition:all 0.2s;z-index:999;max-width:280px;
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+.disclaimer{font-size:11px;color:var(--muted);text-align:center;margin-top:0.5rem;line-height:1.6}
+
+@media(min-width:540px){
+  .content{padding-left:1.25rem;padding-right:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo-block">
+      <div class="logo-name">The Property Shoppe Group</div>
+      <div class="logo-sub">Seller's Net Proceeds Estimator</div>
+    </div>
+    <div class="exp-badge">eXp Realty</div>
+  </div>
+  <div class="net-banner">
+    <div>
+      <div class="nb-label">Estimated Net Proceeds</div>
+      <div class="nb-amt" id="netAmt">$—</div>
+    </div>
+    <div class="nb-right">
+      <div class="nb-pct" id="netPct"></div>
+      <div class="nb-costs" id="totalCosts"></div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="info-box" id="installHint">
+    <span class="icon">📲</span>
+    <span>To install as a phone app: tap your browser's <strong>Share</strong> button → <strong>Add to Home Screen.</strong> Works offline once saved.</span>
+  </div>
+
+  <!-- Property & Loan -->
+  <div class="section">
+    <div class="sec-title">Property &amp; Loan</div>
+    <div class="card">
+      <div class="field">
+        <label>Sale price</label>
+        <span class="sym">$</span>
+        <input type="number" id="salePrice" value="350000" min="0" step="1000">
+      </div>
+      <div class="field">
+        <label>Mortgage payoff<span class="sub">1st lien balance</span></label>
+        <span class="sym">$</span>
+        <input type="number" id="mortgage" value="210000" min="0" step="1000">
+      </div>
+      <div class="field">
+        <label>2nd lien / HELOC</label>
+        <span class="sym">$</span>
+        <input type="number" id="lien2" value="0" min="0" step="1000">
+      </div>
+    </div>
+  </div>
+
+  <!-- Tax Proration -->
+  <div class="section">
+    <div class="sec-title">Property Tax Proration</div>
+    <div class="card">
+      <div class="field">
+        <label>Annual property taxes<span class="sub">Full year amount</span></label>
+        <span class="sym">$</span>
+        <input type="number" id="annualTax" value="0" min="0" step="100">
+      </div>
+      <div class="field">
+        <label>Closing date</label>
+        <input type="date" id="closingDate">
+      </div>
+      <div class="field">
+        <label>Tax year basis<span class="sub">How taxes are prorated</span></label>
+        <select id="taxBasis">
+          <option value="365">365-day calendar</option>
+          <option value="360">360-day (banker's)</option>
+        </select>
+      </div>
+      <div class="tog-field" id="taxRow">
+        <label class="switch"><input type="checkbox" id="chkTax" checked><span class="slider"></span></label>
+        <label for="chkTax">Seller pays taxes through closing<span class="sub" id="taxDesc">—</span></label>
+        <span class="tval" id="valTax">$0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Commission -->
+  <div class="section">
+    <div class="sec-title">Commission</div>
+    <div class="card">
+      <div class="field">
+        <label>Listing agent<span class="sub">Your side</span></label>
+        <input type="number" id="listComm" value="3" min="0" max="10" step="0.25">
+        <span class="sym">%</span>
+      </div>
+      <div class="field">
+        <label>Buyer's agent<span class="sub">Offered compensation</span></label>
+        <input type="number" id="buyComm" value="3" min="0" max="10" step="0.25">
+        <span class="sym">%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TX Closing Costs -->
+  <div class="section">
+    <div class="sec-title">Texas Closing Costs</div>
+    <div class="card">
+      <div class="tog-field">
+        <label class="switch"><input type="checkbox" id="chkTitle" checked><span class="slider"></span></label>
+        <label for="chkTitle">Owner's title policy<span class="sub">TDI Promulgated rate (2019 schedule)</span></label>
+        <span class="tval" id="valTitle">—</span>
+      </div>
+      <div class="tog-field">
+        <label class="switch"><input type="checkbox" id="chkEscrow" checked><span class="slider"></span></label>
+        <label for="chkEscrow">Escrow / settlement fee<span class="sub">Title company closing fee</span></label>
+        <span class="tval" id="valEscrow">—</span>
+      </div>
+      <div class="tog-field">
+        <label class="switch"><input type="checkbox" id="chkSurvey" checked><span class="slider"></span></label>
+        <label for="chkSurvey">Survey<span class="sub">If required by buyer</span></label>
+        <span class="tval">$600</span>
+      </div>
+      <div class="tog-field">
+        <label class="switch"><input type="checkbox" id="chkAttorney"><span class="slider"></span></label>
+        <label for="chkAttorney">Attorney / doc prep</label>
+        <span class="tval">$350</span>
+      </div>
+      <div class="tog-field">
+        <label class="switch"><input type="checkbox" id="chkTxFee" checked><span class="slider"></span></label>
+        <label for="chkTxFee">Company transaction fee<span class="sub">The Property Shoppe Group</span></label>
+        <span class="tval">$295</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional -->
+  <div class="section">
+    <div class="sec-title">Optional / Negotiated</div>
+    <div class="card">
+      <div class="field">
+        <label>Seller concessions</label>
+        <span class="sym">$</span>
+        <input type="number" id="concessions" value="0" min="0" step="500">
+      </div>
+      <div class="field">
+        <label>HOA transfer / resale cert</label>
+        <span class="sym">$</span>
+        <input type="number" id="hoa" value="0" min="0" step="50">
+      </div>
+      <div class="field">
+        <label>Home warranty</label>
+        <span class="sym">$</span>
+        <input type="number" id="warranty" value="0" min="0" step="50">
+      </div>
+      <div class="field">
+        <label>Other seller costs</label>
+        <span class="sym">$</span>
+        <input type="number" id="other" value="0" min="0" step="100">
+      </div>
+    </div>
+  </div>
+
+  <!-- Breakdown -->
+  <div class="section">
+    <div class="sec-title">Full Breakdown</div>
+    <div class="card" style="border-radius:0 0 10px 10px">
+      <div id="breakdown"></div>
+      <div class="bk-total">
+        <span class="label">Estimated Net Proceeds</span>
+        <span id="netTotal" class="bk-total-pos">$—</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Estimates only · Title policy based on TDI Basic Premium Rate schedule (eff. Sept 1, 2019)<br>
+    Tax proration is an estimate — verify exact amounts with your title company<br>
+    © The Property Shoppe Group · eXp Realty
+  </p>
+
+</div>
+
+<div class="action-bar">
+  <button class="btn-reset" onclick="resetForm()">Reset</button>
+  <button class="btn-share" onclick="shareSheet()">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+    Share with Client
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── REAL TDI Title Rate Schedule (eff. Sept 1, 2019) ──
+// For policies ≤ $100,000: looked up from published table
+// For policies > $100,000: formula from TDI
+function txTitle(price) {
+  if (price <= 0) return 0;
+  // Under $25,000: min premium per TDI is $328 for $25,000
+  if (price <= 25000) return 328;
+  // $25,001–$100,000: linear interpolation from TDI table
+  // Table anchors: 25000→328, 100000→832
+  // Rate ≈ (832-328)/(100000-25000) = 504/75000 per dollar
+  if (price <= 100000) {
+    return Math.round(328 + ((price - 25000) / 75000) * (832 - 328));
+  }
+  // $100,001–$1,000,000: (price - 100,000) × 0.00527 + 832
+  if (price <= 1000000) {
+    return Math.round(832 + (price - 100000) * 0.00527);
+  }
+  // $1,000,001–$5,000,000
+  if (price <= 5000000) {
+    return Math.round(5575 + (price - 1000000) * 0.00433);
+  }
+  // $5,000,001–$15,000,000
+  if (price <= 15000000) {
+    return Math.round(22895 + (price - 5000000) * 0.00357);
+  }
+  // $15,000,001–$25,000,000
+  if (price <= 25000000) {
+    return Math.round(58595 + (price - 15000000) * 0.00254);
+  }
+  return Math.round(83995 + (price - 25000000) * 0.00152);
+}
+
+function escrowFee(price) {
+  if (price <= 150000) return 350;
+  if (price <= 300000) return 450;
+  if (price <= 500000) return 550;
+  if (price <= 750000) return 650;
+  return 800;
+}
+
+// ── Tax Proration ──
+function calcTaxProration() {
+  const annual = parseFloat(document.getElementById('annualTax').value) || 0;
+  const dateStr = document.getElementById('closingDate').value;
+  const basis = parseInt(document.getElementById('taxBasis').value);
+  if (!annual || !dateStr) return { amt: 0, desc: 'Enter taxes & closing date' };
+
+  const closing = new Date(dateStr + 'T12:00:00');
+  const year = closing.getFullYear();
+  const jan1 = new Date(year, 0, 1, 12, 0, 0);
+
+  // Days from Jan 1 through closing day (seller owes Jan 1 → closing date inclusive)
+  const msPerDay = 86400000;
+  const daysOwed = Math.round((closing - jan1) / msPerDay) + 1;
+
+  const daysInYear = basis === 360 ? 360 : 365;
+  const amt = Math.round((annual / daysInYear) * daysOwed);
+
+  const mo = closing.toLocaleString('en-US', { month: 'short' });
+  const day = closing.getDate();
+  const desc = `Jan 1 – ${mo} ${day} = ${daysOwed} days @ $${(annual / daysInYear).toFixed(2)}/day`;
+  return { amt, desc };
+}
+
+function fmt(n) {
+  const abs = Math.abs(Math.round(n));
+  const str = '$' + abs.toLocaleString();
+  return n < 0 ? '-' + str : str;
+}
+function v(id) { return parseFloat(document.getElementById(id).value) || 0; }
+function chk(id) { return document.getElementById(id).checked; }
+
+function calc() {
+  const price = v('salePrice');
+  const mortgage = v('mortgage');
+  const lien2 = v('lien2');
+  const listPct = v('listComm');
+  const buyPct = v('buyComm');
+  const concessions = v('concessions');
+  const hoa = v('hoa');
+  const warranty = v('warranty');
+  const other = v('other');
+
+  const titleAmt = txTitle(price);
+  const escrowAmt = escrowFee(price);
+  const tax = calcTaxProration();
+
+  document.getElementById('valTitle').textContent = fmt(titleAmt);
+  document.getElementById('valEscrow').textContent = fmt(escrowAmt);
+  document.getElementById('valTax').textContent = chk('chkTax') ? fmt(tax.amt) : '$0';
+  document.getElementById('taxDesc').textContent = tax.desc;
+
+  const listComm = price * listPct / 100;
+  const buyComm = price * buyPct / 100;
+
+  let costs = 0;
+  if (chk('chkTitle')) costs += titleAmt;
+  if (chk('chkEscrow')) costs += escrowAmt;
+  if (chk('chkSurvey')) costs += 600;
+  if (chk('chkAttorney')) costs += 350;
+  if (chk('chkTxFee')) costs += 295;
+  if (chk('chkTax')) costs += tax.amt;
+  costs += concessions + hoa + warranty + other;
+
+  const totalDeductions = mortgage + lien2 + listComm + buyComm + costs;
+  const net = price - totalDeductions;
+  const pct = price > 0 ? (net / price * 100).toFixed(1) : 0;
+
+  document.getElementById('netAmt').textContent = fmt(net);
+  document.getElementById('netTotal').textContent = fmt(net);
+  document.getElementById('netTotal').className = net >= 0 ? 'bk-total-pos' : 'bk-total-neg';
+  document.getElementById('netPct').textContent = pct + '% of sale price';
+  document.getElementById('totalCosts').textContent = 'Total deductions: ' + fmt(totalDeductions);
+
+  const rows = [
+    { label: 'Sale price', amt: price, pos: true },
+    { label: 'Mortgage payoff', amt: -mortgage },
+    lien2 ? { label: '2nd lien / HELOC payoff', amt: -lien2 } : null,
+    { label: `Commission (${(listPct + buyPct).toFixed(2).replace(/\.00$/, '')}%)`, amt: -(listComm + buyComm) },
+    chk('chkTitle') ? { label: "Owner's title policy (TX promulgated)", amt: -titleAmt } : null,
+    chk('chkEscrow') ? { label: 'Escrow / settlement fee', amt: -escrowAmt } : null,
+    chk('chkSurvey') ? { label: 'Survey', amt: -600 } : null,
+    chk('chkAttorney') ? { label: 'Attorney / doc prep', amt: -350 } : null,
+    chk('chkTxFee') ? { label: 'Company transaction fee', amt: -295 } : null,
+    (chk('chkTax') && tax.amt > 0) ? { label: 'Property tax proration', amt: -tax.amt } : null,
+    concessions ? { label: 'Seller concessions', amt: -concessions } : null,
+    hoa ? { label: 'HOA transfer / resale cert', amt: -hoa } : null,
+    warranty ? { label: 'Home warranty', amt: -warranty } : null,
+    other ? { label: 'Other costs', amt: -other } : null,
+  ].filter(Boolean);
+
+  document.getElementById('breakdown').innerHTML = rows.map(r =>
+    `<div class="bk-row"><span class="bl">${r.label}</span><span class="${r.pos ? 'bk-pos' : 'bk-neg'}">${fmt(r.amt)}</span></div>`
+  ).join('');
+}
+
+function buildShareText() {
+  const price = v('salePrice');
+  const mortgage = v('mortgage');
+  const lien2 = v('lien2');
+  const listPct = v('listComm');
+  const buyPct = v('buyComm');
+  const concessions = v('concessions');
+  const hoa = v('hoa');
+  const warranty = v('warranty');
+  const other = v('other');
+
+  const titleAmt = chk('chkTitle') ? txTitle(price) : 0;
+  const escrowAmt = chk('chkEscrow') ? escrowFee(price) : 0;
+  const tax = calcTaxProration();
+  const taxAmt = chk('chkTax') ? tax.amt : 0;
+
+  const listComm = price * listPct / 100;
+  const buyComm = price * buyPct / 100;
+  const survey = chk('chkSurvey') ? 600 : 0;
+  const attorney = chk('chkAttorney') ? 350 : 0;
+  const txFee = chk('chkTxFee') ? 295 : 0;
+  const closingCosts = titleAmt + escrowAmt + survey + attorney + txFee + taxAmt + concessions + hoa + warranty + other;
+  const net = price - mortgage - lien2 - listComm - buyComm - closingCosts;
+  const closingDate = document.getElementById('closingDate').value;
+
+  return `THE PROPERTY SHOPPE GROUP · eXp Realty
+SELLER'S ESTIMATED NET PROCEEDS
+${'─'.repeat(36)}
+Sale Price:           ${fmt(price)}
+Mortgage Payoff:     ${fmt(-mortgage)}${lien2 ? '\n2nd Lien / HELOC:    ' + fmt(-lien2) : ''}
+Commission (${(listPct+buyPct).toFixed(2).replace(/\.00$/,'')}%):   ${fmt(-(listComm+buyComm))}
+${titleAmt ? 'Owner\'s Title Policy: ' + fmt(-titleAmt) + '\n' : ''}${escrowAmt ? 'Escrow/Settlement:   ' + fmt(-escrowAmt) + '\n' : ''}${survey ? 'Survey:              ' + fmt(-survey) + '\n' : ''}${attorney ? 'Attorney/Doc Prep:   ' + fmt(-attorney) + '\n' : ''}${txFee ? 'Company Trans. Fee:  ' + fmt(-txFee) + '\n' : ''}${taxAmt ? 'Tax Proration:       ' + fmt(-taxAmt) + '\n' : ''}${concessions ? 'Seller Concessions:  ' + fmt(-concessions) + '\n' : ''}${hoa ? 'HOA Transfer:        ' + fmt(-hoa) + '\n' : ''}${warranty ? 'Home Warranty:       ' + fmt(-warranty) + '\n' : ''}${other ? 'Other:               ' + fmt(-other) + '\n' : ''}${'─'.repeat(36)}
+ESTIMATED NET:        ${fmt(net)}
+${closingDate ? 'Closing: ' + new Date(closingDate+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) + '\n' : ''}
+*Estimates only. Verify all figures with your title company.*`;
+}
+
+function shareSheet() {
+  const text = buildShareText();
+  if (navigator.share) {
+    navigator.share({ title: 'Seller Net Sheet – Property Shoppe Group', text })
+      .catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Net sheet copied! Paste into a text or email.'));
+  } else {
+    showToast('Use your browser share button to send.');
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function resetForm() {
+  document.getElementById('salePrice').value = 350000;
+  document.getElementById('mortgage').value = 210000;
+  document.getElementById('lien2').value = 0;
+  document.getElementById('listComm').value = 3;
+  document.getElementById('buyComm').value = 3;
+  document.getElementById('annualTax').value = 0;
+  document.getElementById('closingDate').value = '';
+  document.getElementById('concessions').value = 0;
+  document.getElementById('hoa').value = 0;
+  document.getElementById('warranty').value = 0;
+  document.getElementById('other').value = 0;
+  ['chkTitle','chkEscrow','chkSurvey','chkTax','chkTxFee'].forEach(id => document.getElementById(id).checked = true);
+  document.getElementById('chkAttorney').checked = false;
+  calc();
+}
+
+// Set default closing date to today
+const today = new Date();
+document.getElementById('closingDate').value = today.toISOString().split('T')[0];
+
+// Hide install hint if already standalone
+if (window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) {
+  document.getElementById('installHint').style.display = 'none';
+}
+
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
